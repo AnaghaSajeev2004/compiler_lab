@@ -1,0 +1,23 @@
+%{
+int vowels = 0, consonants = 0;
+%}
+
+%%
+[AEIOUaeiou]     { vowels++; }
+[A-Za-z]          { consonants++; }
+.|\n              { /* ignore other characters */ }
+%%
+
+int main()
+{
+    printf("Enter text: ");
+    yylex();
+    printf("\nTotal Vowels: %d", vowels);
+    printf("\nTotal Consonants: %d\n", consonants);
+    return 0;
+}
+
+int yywrap()
+{
+    return 1;
+}
